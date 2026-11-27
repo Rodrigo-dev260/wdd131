@@ -1,0 +1,76 @@
+:root {
+  --primary-color: #8B3A2B;
+  --accent-color: #4A6B3E;
+  --bg-color: #FAF6F0;
+  --text-color: #2B211E;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h2 {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 0.25rem;
+}
+
+main {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  background-color: #FFFFFF;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  border: 1px solid #333;
+  margin-right: 0.4rem;
+}
+
+.primary { background-color: var(--primary-color); }
+.accent { background-color: var(--accent-color); }
+.bg { background-color: var(--bg-color); }
+
+.wireframes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.wireframes img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #CCC;
+}
+
+@media (min-width: 48rem) {
+  .wireframes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
