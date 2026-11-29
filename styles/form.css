@@ -106,8 +106,9 @@ textarea:focus {
 /* Overall Rating (5 columns for mobile & desktop) */
 .rating-group {
   display: grid;
-  grid-template-columns: repeat(5, auto);
-  gap: 0.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2rem;
+  align-items: stretch;
   text-align: center;
 }
 
@@ -115,27 +116,35 @@ textarea:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 50px;
-  padding: 0.35rem 0.15rem;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0.35rem 0.05rem;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 5px;
+  overflow: hidden;
   cursor: pointer;
   margin-bottom: 0;
 }
 
 .rating-group label span {
-  font-size: 0.8rem;
-  letter-spacing: -1px;
-  margin-bottom: 0.3rem;
+  display: block;
+  width: 100%;
+  font-size: 0.5rem;
+  line-height: 1.2;
+  letter-spacing: -2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  margin-bottom: 0.25rem;
   color: var(--primary-color);
 }
 
 .rating-group input[type="radio"] {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
   accent-color: var(--accent-color);
   cursor: pointer;
 }
