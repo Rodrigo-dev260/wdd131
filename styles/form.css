@@ -60,6 +60,7 @@ main {
 .form-group {
   margin-bottom: 1.35rem;
   border: none;
+  min-width: 0;
 }
 
 label,
@@ -105,8 +106,8 @@ textarea:focus {
 /* Overall Rating (5 columns for mobile & desktop) */
 .rating-group {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.4rem;
+  grid-template-columns: repeat(5, auto);
+  gap: 0.25rem;
   text-align: center;
 }
 
@@ -115,8 +116,9 @@ textarea:focus {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0.4rem 0.2rem;
+  min-width: 44px;
+  min-height: 50px;
+  padding: 0.35rem 0.15rem;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 5px;
@@ -125,7 +127,8 @@ textarea:focus {
 }
 
 .rating-group label span {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
+  letter-spacing: -1px;
   margin-bottom: 0.3rem;
   color: var(--primary-color);
 }
