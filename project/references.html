@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Culinary, technical, and media asset references for Simple Home Kitchen.">
+  <meta name="author" content="Rodrigo Fernando da Silva">
+  <title>Sources &amp; References | Flavor & Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <script src="scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">Flavor & Table</a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+          <li><a href="submit.html" class="nav-link">Submit Recipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main class="container" style="padding-block: 2.5rem;">
+    <h1>Sources &amp; References</h1>
+    <p><a href="index.html">&larr; Back to Flavor & Table</a></p>
+
+    <section aria-labelledby="culinary-refs" style="margin-top: 2rem;">
+      <h2 id="culinary-refs">Culinary &amp; Technical References</h2>
+      <ul>
+        <li>Home-style cooking notes and recipe concepts written for Flavor & Table.</li>
+        <li>MDN Web Docs — HTML forms, Web Storage API (<code>localStorage</code>), and responsive CSS layout documentation.</li>
+        <li>Google Fonts — Playfair Display and DM Sans typography families.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="media-refs" style="margin-top: 2rem;">
+      <h2 id="media-refs">Media Assets</h2>
+      <ul>
+        <li><code>images/hero-kitchen.webp</code> — AI-generated image created for educational use in Flavor & Table.</li>
+        <li><code>images/penne-emiliana.webp</code> — AI-generated Baked Penne alla Emiliana dish image created for educational use in Flavor & Table.</li>
+        <li><code>images/pasta-puttanesca.webp</code> — AI-generated dish image created for educational use in Flavor & Table.</li>
+        <li><code>images/white-bean-feijoada.webp</code> — AI-generated stew image created for educational use in Flavor & Table.</li>
+        <li><code>images/herb-roasted-chicken.webp</code> — AI-generated chicken and vegetables image created for educational use in Flavor & Table.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="currentyear"></span> Flavor &amp; Table. All rights reserved.</p>
+    <p>Rodrigo Fernando da Silva &bull; WDD 131 Final Project</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">Sources &amp; References</a></p>
+  </div>
+</footer>
+</body>
+</html>

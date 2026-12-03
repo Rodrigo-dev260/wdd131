@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit a home recipe with ingredients, cooking time, and preparation steps to save it in your recipe collection.">
+  <meta name="author" content="Rodrigo Fernando da Silva">
+  <title>Submit Recipe | Flavor & Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script src="scripts/main.js" defer></script>
+  <script src="scripts/submit.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">Flavor & Table</a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+          <li><a href="submit.html" class="nav-link active" aria-current="page">Submit Recipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Submit a Home Recipe</h1>
+        <p>Add a dish to your browser recipe library using the form below. Fields marked with * are required.</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="container form-layout">
+        <form id="recipe-form" class="recipe-form" novalidate>
+          <fieldset class="form-group">
+            <legend>Recipe Details</legend>
+
+            <div class="field-item">
+              <label for="recipe-title">Recipe Name *</label>
+              <input type="text" id="recipe-title" name="recipeTitle" placeholder="e.g., Garlic Herb Skillet Chicken" required>
+            </div>
+
+            <div class="field-item">
+              <label for="recipe-category">Category *</label>
+              <select id="recipe-category" name="recipeCategory" required>
+                <option value="" disabled selected>Select a category...</option>
+                <option value="pasta">Pasta &amp; Mains</option>
+                <option value="comfort">Comfort Bowls</option>
+                <option value="quick">Quick Meals</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field-item">
+                <label for="prep-minutes">Prep &amp; Cook Time (minutes) *</label>
+                <input type="number" id="prep-minutes" name="prepMinutes" min="5" max="240" placeholder="25" required>
+              </div>
+
+              <div class="field-item">
+                <label for="servings-count">Servings *</label>
+                <input type="number" id="servings-count" name="servingsCount" min="1" max="20" placeholder="4" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Ingredients &amp; Preparation</legend>
+
+            <div class="field-item">
+              <label for="recipe-ingredients">Key Ingredients (comma-separated) *</label>
+              <input type="text" id="recipe-ingredients" name="recipeIngredients" placeholder="e.g., Olive oil, garlic, diced tomatoes, basil" required>
+            </div>
+
+            <div class="field-item">
+              <label for="recipe-notes">Preparation Summary *</label>
+              <textarea id="recipe-notes" name="recipeNotes" rows="4" placeholder="Describe how to prepare the dish step by step..." required></textarea>
+            </div>
+
+            <div class="field-item checkbox-item">
+              <input type="checkbox" id="confirm-original" name="confirmOriginal" required>
+              <label for="confirm-original">I confirm this recipe is ready to save to my local browser collection. *</label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Recipe</button>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside id="saved-preview" class="saved-preview" aria-label="Recently Saved Recipes">
+          <h2>Saved in Your Browser</h2>
+          <p class="preview-intro">Recipes you save appear here and remain available on the Recipes page.</p>
+          <div id="saved-recipes-list" class="saved-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="currentyear"></span> Flavor &amp; Table. All rights reserved.</p>
+    <p>Rodrigo Fernando da Silva &bull; WDD 131 Final Project</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">Sources &amp; References</a></p>
+  </div>
+</footer>
+</body>
+</html>

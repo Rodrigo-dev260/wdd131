@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simple Home Kitchen shares accessible everyday recipes, practical cooking tips, and community meal ideas for home cooks.">
+  <meta name="author" content="Rodrigo Fernando da Silva">
+  <title>Flavor & Table | Everyday Recipes &amp; Home Cooking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script src="scripts/main.js" defer></script>
+  <script src="scripts/recipes.js" defer></script>
+  <script src="scripts/submit.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">Flavor & Table</a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+          <li><a href="submit.html" class="nav-link">Submit Recipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Everyday Cooking Made Clear</p>
+          <h1>Cook Confident Meals at Home Every Day</h1>
+          <p class="hero-text">Flavor & Table brings practical, flavor-packed recipes and clear step-by-step guidance designed for real kitchens and busy schedules.</p>
+          <div class="hero-actions">
+            <a href="recipes.html" class="btn btn-primary">Explore Recipes</a>
+            <a href="submit.html" class="btn btn-secondary">Share a Recipe</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/hero-kitchen.webp" alt="Freshly prepared home-cooked pasta and herbs on a wooden kitchen table" width="800" height="533">
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why Cook With Simple Home Kitchen</h2>
+          <p>Focused on dependable ingredients, balanced seasoning, and repeatable results without kitchen stress.</p>
+        </div>
+        <div class="highlights-grid">
+          <article class="feature-card">
+            <h3>Clear Prep &amp; Timing</h3>
+            <p>Every recipe lists prep time, cook time, and serving counts upfront so you can plan meals smoothly.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Pantry-Friendly Staples</h3>
+            <p>Build rich sauces, hearty stews, and comforting mains using versatile ingredients you already keep on hand.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Community Contributions</h3>
+            <p>Submit your own family favorites through our recipe form and view saved entries right inside the recipe collection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-recipes-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Featured Kitchen Classics</h2>
+          <p>Start with three approachable dishes from our collection.</p>
+        </div>
+        <div id="featured-recipes-list" class="recipes-grid"></div>
+      </div>
+    </section>
+    <section class="conversion-section" aria-labelledby="conversion-heading">
+  <h2 id="conversion-heading">Quick Kitchen Measurement Conversions</h2>
+  <p class="conversion-heading">Handy US-to-metric equivalents for everyday home cooking and baking.</p>
+
+  <div class="table-wrapper">
+    <table class="conversion-table">
+      <thead>
+        <tr>
+          <th scope="col">US Volume / Weight</th>
+          <th scope="col">Tablespoons / Teaspoons</th>
+          <th scope="col">Metric (ml / g)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 cup</td>
+          <td>16 tbsp</td>
+          <td>240 ml</td>
+        </tr>
+        <tr>
+          <td>3/4 cup</td>
+          <td>12 tbsp</td>
+          <td>180 ml</td>
+        </tr>
+        <tr>
+          <td>2/3 cup</td>
+          <td>10 tbsp + 2 tsp</td>
+          <td>160 ml</td>
+        </tr>
+        <tr>
+          <td>1/2 cup</td>
+          <td>8 tbsp</td>
+          <td>120 ml</td>
+        </tr>
+        <tr>
+          <td>1/3 cup</td>
+          <td>5 tbsp + 1 tsp</td>
+          <td>80 ml</td>
+        </tr>
+        <tr>
+          <td>1/4 cup</td>
+          <td>4 tbsp</td>
+          <td>60 ml</td>
+        </tr>
+        <tr>
+          <td>1 tablespoon (tbsp)</td>
+          <td>3 tsp</td>
+          <td>15 ml</td>
+        </tr>
+        <tr>
+          <td>1 teaspoon (tsp)</td>
+          <td>—</td>
+          <td>5 ml</td>
+        </tr>
+        <tr>
+          <td>1 oz (weight)</td>
+          <td>—</td>
+          <td>28 g</td>
+        </tr>
+        <tr>
+          <td>1 lb (16 oz)</td>
+          <td>—</td>
+          <td>454 g</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="currentyear"></span> Flavor &amp; Table. All rights reserved.</p>
+    <p>Rodrigo Fernando da Silva &bull; WDD 131 Final Project</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">Sources &amp; References</a></p>
+  </div>
+</footer>
+</body>
+</html>
