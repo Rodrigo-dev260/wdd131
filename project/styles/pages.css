@@ -285,3 +285,7 @@
     align-items: start;
   }
 }
+
+#recipes-container {
+  min-height: 900px;
+}
