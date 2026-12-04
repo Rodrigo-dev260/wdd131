@@ -117,7 +117,7 @@ function createCatalogCardMarkup(recipe) {
 
   return `
     <article class="recipe-card">
-      <img src="${recipe.image}" alt="${imageAlt}" width="800" height="600" loading="lazy">
+      <img src="${recipe.image}" alt="${imageAlt}" width="600" height="448" loading="lazy">
       <div class="recipe-card-body">
         <span class="recipe-badge">${categoryLabel}${communityTag}</span>
         <h3>${recipe.title}</h3>

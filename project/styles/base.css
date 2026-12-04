@@ -188,6 +188,14 @@ a {
   margin-bottom: 0.7rem;
 }
 
+.recipe-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 448;
+  object-fit: cover;
+  display: block;
+}
+
 .btn-primary {
   background-color: var(--accent);
   color: #ffffff;
