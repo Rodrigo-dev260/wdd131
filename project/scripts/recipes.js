@@ -1,15 +1,23 @@
 const BASE_RECIPES = [
   {
-      id: "penne-alla-emiliana",
-      title: "Penne alla Emiliana",
-      category: "Pasta & Mains",
-      time: 35,
-      servings: 4,
-      ingredients: ["Penne pasta", "Pink shrimp", "Dry white wine", "Dried porcini mushrooms", "Heavy cream", "Grated Parmesan cheese"
-      ],
-      summary: "Sauté pink shrimp in dry white wine, fold in rehydrated porcini mushrooms, heavy cream, and al dente penne, then bake in a clay dish topped with grated Parmesan until golden.",
-      image: "images/penne-emiliana.webp",
-      source: "Kitchen Classic"
+    id: "penne-alla-emiliana",
+    title: "Penne alla Emiliana",
+    category: "pasta",
+    categoryLabel: "Pasta & Mains",
+    minutes: 35,
+    servings: 4,
+    ingredients: [
+      "Penne pasta",
+      "Pink shrimp",
+      "Dry white wine",
+      "Dried porcini mushrooms",
+      "Heavy cream",
+      "Grated Parmesan cheese"
+    ],
+    summary: "Sauté pink shrimp in dry white wine, fold in rehydrated porcini mushrooms, heavy cream, and al dente penne, then bake in a clay dish topped with grated Parmesan until golden.",
+    image: "images/penne-emiliana.webp",
+    alt: "Baked penne alla Emiliana in a rustic clay dish topped with golden melted Parmesan",
+    source: "Kitchen Classic"
   },
   {
     id: "pasta-puttanesca",
@@ -104,7 +112,7 @@ function getAllRecipes() {
   return [...userRecipes, ...BASE_RECIPES];
 }
 
-function createCatalogCardMarkup(recipe) {
+function createCatalogCardMarkup(recipe, index) {
   const ingredientList = Array.isArray(recipe.ingredients)
     ? recipe.ingredients.join(", ")
     : `${recipe.ingredients}`;
@@ -112,15 +120,19 @@ function createCatalogCardMarkup(recipe) {
   const communityTag = recipe.isUserSubmitted ? ` &bull; Community Saved` : ``;
   const categoryLabel = recipe.categoryLabel || recipe.category || "Pasta & Mains";
   const imageAlt = recipe.alt || recipe.title || "Recipe image";
-  const prepMinutes = recipe.time ?? recipe.prepTime ?? 35;
+  const prepMinutes = recipe.minutes ?? recipe.time ?? recipe.prepTime ?? 35;
   const servingCount = recipe.servings ?? 4;
+
+  const loadingAttributes = index === 0
+    ? `fetchpriority="high"`
+    : `loading="lazy" decoding="async"`;
 
   return `
     <article class="recipe-card">
-      <img src="${recipe.image}" alt="${imageAlt}" width="600" height="448" loading="lazy">
+      <img src="${recipe.image}" alt="${imageAlt}" width="600" height="448" ${loadingAttributes}>
       <div class="recipe-card-body">
         <span class="recipe-badge">${categoryLabel}${communityTag}</span>
-        <h3>${recipe.title}</h3>
+        <h2>${recipe.title}</h2>
         <p class="recipe-details"><strong>Time:</strong> ${prepMinutes} min <strong>Servings:</strong> ${servingCount}</p>
         <p>${recipe.summary}</p>
         <p class="recipe-ingredients"><strong>Key Ingredients:</strong> ${ingredientList}</p>
@@ -150,14 +162,15 @@ function renderCatalog(category) {
 
   const pluralLabel = filteredRecipes.length === 1 ? `recipe` : `recipes`;
   countElement.textContent = `Showing ${filteredRecipes.length} ${pluralLabel}.`;
-  container.innerHTML = `${filteredRecipes.map((item) => createCatalogCardMarkup(item)).join("")}`;
+  container.innerHTML = `${filteredRecipes.map((item, index) => createCatalogCardMarkup(item, index)).join("")}`;
 }
 
 function setupCategoryFilters() {
   const filterButtons = document.querySelectorAll(".filter-btn");
   if (filterButtons.length === 0) {
     return;
-  }     
+  }
+
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       filterButtons.forEach((btn) => btn.classList.remove("active"));
